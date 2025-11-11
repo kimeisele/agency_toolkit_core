@@ -8,6 +8,10 @@ Key Genesis Core imports:
 - entity: For creating and managing project entities
 - storage: For persisting project data
 - schema: For validating project data
+
+Updated for Genesis Core 1.0.0:
+- Entities are now Entity objects with .id, .schema_name, .data attributes
+- Validation returns ValidationResult with .is_valid and .errors
 """
 
 from pathlib import Path
@@ -17,7 +21,7 @@ from datetime import datetime
 from typing import Dict, List
 
 
-def create_project(project_json_path: Path) -> dict:
+def create_project(project_json_path: Path):
     """
     Create a new agency project.
 
@@ -30,7 +34,7 @@ def create_project(project_json_path: Path) -> dict:
         project_json_path: Path to project.json file
 
     Returns:
-        Project entity created by Genesis Core
+        Entity object created by Genesis Core
 
     Raises:
         ValueError: If project data is invalid
@@ -48,14 +52,15 @@ def create_project(project_json_path: Path) -> dict:
         project_data["created_at"] = datetime.now().isoformat()
 
     # Validate against schema using Genesis Core
-    if not schema.validate_data("AgencyProject", project_data):
-        raise ValueError(f"Invalid project data: {project_data}")
+    validation_result = schema.validate_data("AgencyProject", project_data)
+    if not validation_result.is_valid:
+        raise ValueError(f"Invalid project data: {', '.join(validation_result.errors)}")
 
-    # Create entity using Genesis Core
+    # Create entity using Genesis Core (returns Entity object)
     project = entity.create_entity("AgencyProject", project_data)
 
     # Store using Genesis Core
-    storage.store(project["id"], project)
+    storage.store(project.id, project)
 
     return project
 
@@ -114,21 +119,20 @@ def setup_folder_structure(
     return folder_map
 
 
-def get_project(project_id: str) -> dict:
+def get_project(project_id: str):
     """
     Retrieve project by ID using Genesis Core storage.
 
     Args:
-        project_id: Project identifier
+        project_id: Project identifier (UUID)
 
     Returns:
-        Project entity from Genesis Core
+        Entity object from Genesis Core
 
     Raises:
         KeyError: If project doesn't exist
     """
-    project_entity_id = f"AgencyProject_{project_id}"
-    return storage.retrieve(project_entity_id)
+    return storage.retrieve(project_id)
 
 
 def get_project_folders(project_id: str) -> Dict[str, str]:

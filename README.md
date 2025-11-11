@@ -54,14 +54,14 @@ Agency Toolkit is an **extension** built on top of [Genesis Core](https://github
 git clone https://github.com/kimeisele/agency_toolkit_core.git
 cd agency_toolkit_core
 
-# Install in development mode
+# Install in development mode (automatically installs Genesis Core)
 pip install -e .
 
 # Or install from GitHub directly
-pip install -e git+https://github.com/kimeisele/agency_toolkit_core.git#egg=agency-toolkit
+pip install git+https://github.com/kimeisele/agency_toolkit_core.git
 ```
 
-This will automatically install Genesis Core as a dependency.
+Genesis Core will be automatically installed as a dependency.
 
 ### Verify Installation
 

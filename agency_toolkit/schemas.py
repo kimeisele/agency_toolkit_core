@@ -5,9 +5,14 @@ Uses genesis_core.schema to define all agency data structures.
 
 IMPORTANT: This module imports and uses Genesis Core - it does NOT reimplement
 any schema functionality. All schema management is delegated to Genesis Core.
+
+Updated for Genesis Core 1.0.0 API:
+- define_schema(name: str, fields: dict[str, type])
+- Fields are defined as Python types (str, int, dict, list, etc.)
 """
 
 from genesis_core import schema
+from typing import Any
 
 
 def define_agency_schemas():
@@ -16,86 +21,72 @@ def define_agency_schemas():
 
     This function registers all agency-specific schemas with the Genesis Core
     schema system. Schemas are used for validation and entity creation.
+
+    Updated for Genesis Core 1.0.0:
+    - Uses new API: schema.define_schema(name, fields)
+    - Fields use Python types instead of type strings
     """
 
     # Project Schema
     schema.define_schema("AgencyProject", {
-        "name": "AgencyProject",
-        "fields": {
-            "project_id": {"type": "string", "required": True},
-            "client_name": {"type": "string", "required": True},
-            "campaign_name": {"type": "string", "required": True},
-            "brief": {"type": "string", "required": True},
-            "status": {"type": "string", "required": True},  # active, completed, archived
-            "created_at": {"type": "string", "required": True},
-        }
+        "project_id": str,
+        "client_name": str,
+        "campaign_name": str,
+        "brief": str,
+        "status": str,  # active, completed, archived
+        "created_at": str,
     })
 
     # Image Batch Schema
     schema.define_schema("ImageBatch", {
-        "name": "ImageBatch",
-        "fields": {
-            "image_id": {"type": "string", "required": True},
-            "output_name": {"type": "string", "required": True},
-            "base_prompt": {"type": "string", "required": True},
-            "style_key": {"type": "string", "required": True},
-            "quantity": {"type": "integer", "required": True},
-            "status": {"type": "string", "required": True},  # pending, generated, approved
-            "notes": {"type": "string", "required": False},
-        }
+        "image_id": str,
+        "output_name": str,
+        "base_prompt": str,
+        "style_key": str,
+        "quantity": int,
+        "status": str,  # pending, generated, approved
+        "notes": str,
     })
 
     # Style Template Schema
     schema.define_schema("StyleTemplate", {
-        "name": "StyleTemplate",
-        "fields": {
-            "style_key": {"type": "string", "required": True},
-            "prompt_additions": {"type": "string", "required": True},
-            "color_grading": {"type": "string", "required": False},
-            "provider": {"type": "string", "required": True},
-            "aspect_ratio": {"type": "string", "required": True},
-            "quality_check": {"type": "string", "required": False},
-        }
+        "style_key": str,
+        "prompt_additions": str,
+        "color_grading": str,
+        "provider": str,
+        "aspect_ratio": str,
+        "quality_check": str,
     })
 
     # Social Post Schema
     schema.define_schema("SocialPost", {
-        "name": "SocialPost",
-        "fields": {
-            "post_id": {"type": "string", "required": True},
-            "platform": {"type": "string", "required": True},
-            "post_type": {"type": "string", "required": True},
-            "text_headline": {"type": "string", "required": True},
-            "text_body": {"type": "string", "required": False},
-            "style_layout_key": {"type": "string", "required": True},
-            "image_asset_name": {"type": "string", "required": True},
-            "call_to_action": {"type": "string", "required": False},
-            "posting_date": {"type": "string", "required": False},
-            "status": {"type": "string", "required": True},  # draft, approved, scheduled
-        }
+        "post_id": str,
+        "platform": str,
+        "post_type": str,
+        "text_headline": str,
+        "text_body": str,
+        "style_layout_key": str,
+        "image_asset_name": str,
+        "call_to_action": str,
+        "posting_date": str,
+        "status": str,  # draft, approved, scheduled
     })
 
     # Layout Template Schema
     schema.define_schema("LayoutTemplate", {
-        "name": "LayoutTemplate",
-        "fields": {
-            "layout_key": {"type": "string", "required": True},
-            "platform": {"type": "string", "required": True},
-            "format": {"type": "string", "required": True},
-            "text_overlay": {"type": "object", "required": False},
-            "brand_logo": {"type": "object", "required": False},
-            "color_palette": {"type": "array", "required": False},
-        }
+        "layout_key": str,
+        "platform": str,
+        "format": str,
+        "text_overlay": dict,
+        "brand_logo": dict,
+        "color_palette": list,
     })
 
     # Brief Entity Schema (for briefing engine)
     schema.define_schema("Brief", {
-        "name": "Brief",
-        "fields": {
-            "id": {"type": "string", "required": True},
-            "content": {"type": "string", "required": True},
-            "data": {"type": "object", "required": True},
-        }
+        "id": str,
+        "content": str,
+        "data": dict,
     })
 
 

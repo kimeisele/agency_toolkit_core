@@ -58,7 +58,7 @@ def init_project(
 
         # Create project using Genesis Core
         project = project_manager.create_project(project_json)
-        project_id = project["data"]["project_id"]
+        project_id = project.data["project_id"]
 
         typer.echo(f"✅ Project '{project_id}' created")
 
@@ -126,8 +126,8 @@ def generate_images(
         )
 
         # Summary
-        total_images = sum(r["data"].get("generated_count", 0) for r in results)
-        successful_batches = sum(1 for r in results if r["data"]["status"] == "generated")
+        total_images = sum(r.data.get("generated_count", 0) for r in results)
+        successful_batches = sum(1 for r in results if r.data["status"] == "generated")
 
         typer.echo(f"\n📊 Summary:")
         typer.echo(f"   • Batches processed: {len(results)}")
@@ -165,7 +165,7 @@ def generate_social(
         )
 
         # Summary
-        successful_posts = sum(1 for r in results if r["data"]["status"] == "approved")
+        successful_posts = sum(1 for r in results if r.data["status"] == "approved")
 
         typer.echo(f"\n📊 Summary:")
         typer.echo(f"   • Posts processed: {len(results)}")

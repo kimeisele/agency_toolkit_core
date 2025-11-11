@@ -78,15 +78,14 @@ def generate_brief(
         brief_content = brief_content.replace(placeholder, value)
 
     # Create brief entity using Genesis Core
-    brief_id = f"brief_{brief_data.get('campaign_name', 'unknown').replace(' ', '_')}"
     brief_entity = entity.create_entity("Brief", {
-        "id": brief_id,
+        "id": f"brief_{brief_data.get('campaign_name', 'unknown').replace(' ', '_')}",
         "content": brief_content,
         "data": brief_data,
     })
 
-    # Store using Genesis Core
-    storage.store(brief_entity["id"], brief_entity)
+    # Store using Genesis Core (entity.id is auto-generated UUID)
+    storage.store(brief_entity.id, brief_entity)
 
     # Write output file
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -96,20 +95,20 @@ def generate_brief(
     return output_path
 
 
-def get_brief(brief_id: str) -> dict:
+def get_brief(brief_id: str):
     """
     Retrieve brief by ID using Genesis Core storage.
 
     Args:
-        brief_id: Brief identifier
+        brief_id: Brief identifier (UUID)
 
     Returns:
-        Brief entity from Genesis Core
+        Brief Entity object from Genesis Core
 
     Raises:
         KeyError: If brief doesn't exist
     """
-    return storage.retrieve(f"Brief_{brief_id}")
+    return storage.retrieve(brief_id)
 
 
 def generate_multi_brief(
@@ -159,15 +158,14 @@ def generate_multi_brief(
             brief_content = brief_content.replace(placeholder, value)
 
         # Create brief entity
-        brief_id = f"brief_{brief_data.get('campaign_name', f'row_{i}').replace(' ', '_')}"
         brief_entity = entity.create_entity("Brief", {
-            "id": brief_id,
+            "id": f"brief_{brief_data.get('campaign_name', f'row_{i}').replace(' ', '_')}",
             "content": brief_content,
             "data": brief_data,
         })
 
-        # Store
-        storage.store(brief_entity["id"], brief_entity)
+        # Store (entity.id is auto-generated UUID)
+        storage.store(brief_entity.id, brief_entity)
 
         # Write output
         output_file = output_dir / f"brief_{i+1:03d}.md"

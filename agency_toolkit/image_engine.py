@@ -98,8 +98,8 @@ def generate_image_batch(
         style = style_templates.get(row["style_key"])
         if not style:
             print(f"  ❌ Style not found: {row['style_key']} - Skipping")
-            image_task["data"]["status"] = "failed"
-            storage.store(image_task["id"], image_task)
+            image_task.data["status"] = "failed"
+            storage.store(image_task.id, image_task)
             results.append(image_task)
             continue
 
@@ -130,12 +130,12 @@ def generate_image_batch(
                 print(f"     ❌ Failed to generate image {i+1}")
 
         # Update entity with results
-        image_task["data"]["status"] = "generated" if generated_files else "failed"
-        image_task["data"]["generated_files"] = generated_files
-        image_task["data"]["generated_count"] = len(generated_files)
+        image_task.data["status"] = "generated" if generated_files else "failed"
+        image_task.data["generated_files"] = generated_files
+        image_task.data["generated_count"] = len(generated_files)
 
         # Store result using Genesis Core
-        storage.store(image_task["id"], image_task)
+        storage.store(image_task.id, image_task)
         results.append(image_task)
 
         print(f"  ✅ Batch complete: {len(generated_files)}/{quantity} images generated\n")
@@ -236,25 +236,25 @@ def write_image_output_log(results: List[dict], output_path: Path) -> None:
 
         for result in results:
             writer.writerow({
-                "image_id": result["data"]["image_id"],
-                "output_name": result["data"]["output_name"],
-                "generated_images_count": result["data"].get("generated_count", 0),
-                "file_locations": " | ".join(result["data"].get("generated_files", [])),
-                "status": result["data"]["status"],
+                "image_id": result.data["image_id"],
+                "output_name": result.data["output_name"],
+                "generated_images_count": result.data.get("generated_count", 0),
+                "file_locations": " | ".join(result.data.get("generated_files", [])),
+                "status": result.data["status"],
             })
 
 
-def get_image_batch(image_id: str) -> dict:
+def get_image_batch(image_id: str):
     """
     Retrieve image batch by ID using Genesis Core storage.
 
     Args:
-        image_id: Image batch identifier
+        image_id: Image batch identifier (UUID)
 
     Returns:
-        ImageBatch entity from Genesis Core
+        ImageBatch Entity object from Genesis Core
 
     Raises:
         KeyError: If batch doesn't exist
     """
-    return storage.retrieve(f"ImageBatch_{image_id}")
+    return storage.retrieve(image_id)

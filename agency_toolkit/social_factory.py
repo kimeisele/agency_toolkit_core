@@ -108,8 +108,8 @@ def generate_social_posts(
         image_entry = image_lookup.get(row["image_asset_name"])
         if not image_entry:
             print(f"  ❌ Image not found: {row['image_asset_name']} - Skipping")
-            post["data"]["status"] = "failed"
-            storage.store(post["id"], post)
+            post.data["status"] = "failed"
+            storage.store(post.id, post)
             results.append(post)
             continue
 
@@ -117,16 +117,16 @@ def generate_social_posts(
         image_paths_str = image_entry.get("file_locations", "")
         if not image_paths_str:
             print(f"  ❌ No image files for: {row['image_asset_name']} - Skipping")
-            post["data"]["status"] = "failed"
-            storage.store(post["id"], post)
+            post.data["status"] = "failed"
+            storage.store(post.id, post)
             results.append(post)
             continue
 
         image_paths = [p.strip() for p in image_paths_str.split("|")]
         if not image_paths or not image_paths[0]:
             print(f"  ❌ Invalid image paths - Skipping")
-            post["data"]["status"] = "failed"
-            storage.store(post["id"], post)
+            post.data["status"] = "failed"
+            storage.store(post.id, post)
             results.append(post)
             continue
 
@@ -134,8 +134,8 @@ def generate_social_posts(
         source_image_path = Path(image_paths[0])
         if not source_image_path.exists():
             print(f"  ❌ Image file not found: {source_image_path} - Skipping")
-            post["data"]["status"] = "failed"
-            storage.store(post["id"], post)
+            post.data["status"] = "failed"
+            storage.store(post.id, post)
             results.append(post)
             continue
 
@@ -143,8 +143,8 @@ def generate_social_posts(
         layout = layout_templates.get(row["style_layout_key"])
         if not layout:
             print(f"  ❌ Layout not found: {row['style_layout_key']} - Skipping")
-            post["data"]["status"] = "failed"
-            storage.store(post["id"], post)
+            post.data["status"] = "failed"
+            storage.store(post.id, post)
             results.append(post)
             continue
 
@@ -165,18 +165,18 @@ def generate_social_posts(
             )
 
             # Update entity with success
-            post["data"]["output_file"] = str(output_file.absolute())
-            post["data"]["source_image"] = str(source_image_path)
-            post["data"]["status"] = "approved"
+            post.data["output_file"] = str(output_file.absolute())
+            post.data["source_image"] = str(source_image_path)
+            post.data["status"] = "approved"
             print(f"  ✅ Post created: {output_file.name}\n")
 
         except Exception as e:
             print(f"  ❌ Composition failed: {e}\n")
-            post["data"]["status"] = "failed"
-            post["data"]["error"] = str(e)
+            post.data["status"] = "failed"
+            post.data["error"] = str(e)
 
         # Store using Genesis Core
-        storage.store(post["id"], post)
+        storage.store(post.id, post)
         results.append(post)
 
     # Write output log
@@ -309,25 +309,25 @@ def write_social_output_log(results: List[dict], output_path: Path) -> None:
 
         for result in results:
             writer.writerow({
-                "post_id": result["data"]["post_id"],
-                "platform": result["data"]["platform"],
-                "post_type": result["data"]["post_type"],
-                "output_file_location": result["data"].get("output_file", ""),
-                "status": result["data"]["status"],
+                "post_id": result.data["post_id"],
+                "platform": result.data["platform"],
+                "post_type": result.data["post_type"],
+                "output_file_location": result.data.get("output_file", ""),
+                "status": result.data["status"],
             })
 
 
-def get_social_post(post_id: str) -> dict:
+def get_social_post(post_id: str):
     """
     Retrieve social post by ID using Genesis Core storage.
 
     Args:
-        post_id: Post identifier
+        post_id: Post identifier (UUID)
 
     Returns:
-        SocialPost entity from Genesis Core
+        SocialPost Entity object from Genesis Core
 
     Raises:
         KeyError: If post doesn't exist
     """
-    return storage.retrieve(f"SocialPost_{post_id}")
+    return storage.retrieve(post_id)
