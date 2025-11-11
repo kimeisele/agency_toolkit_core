@@ -1,0 +1,5 @@
+post_id,platform,post_type,text_headline,text_body,style_layout_key,image_asset_name,call_to_action,posting_date
+POST001,Instagram,feed,Spring Into Style,Discover our new sustainable collection,insta_feed,hero_spring_launch,Shop Now,2025-03-15
+POST002,Instagram,story,Fresh Spring Vibes,Limited time offer,insta_story,product_lifestyle,Swipe Up,2025-03-16
+POST003,Facebook,feed,Sustainable Fashion Forward,Join the eco-friendly fashion movement,fb_feed,sustainable_materials,Learn More,2025-03-17
+POST004,Instagram,feed,Urban Spring Essentials,Perfect for city living,insta_feed,product_lifestyle,Explore Collection,2025-03-18

@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+
+# Project specific
+examples/acme_spring_2025/01_Brief/
+examples/acme_spring_2025/02_Assets/
+examples/acme_spring_2025/03_Output/
+examples/acme_spring_2025/image_output_log.csv
+examples/acme_spring_2025/social_output_log.csv
+examples/acme_spring_2025/folder_structure.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Mock packages (for local testing only)
+genesis_core/
+genesis_core_mock.py
+requirements_test.txt

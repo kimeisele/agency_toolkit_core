@@ -1,0 +1,23 @@
+{
+  "photorealistic": {
+    "prompt_additions": "photorealistic, professional photography, high quality, 8k resolution, studio lighting, sharp focus",
+    "color_grading": "Natural vibrant colors",
+    "provider": "pollinations",
+    "aspect_ratio": "16:9",
+    "quality_check": "High detail, proper exposure"
+  },
+  "lifestyle": {
+    "prompt_additions": "lifestyle photography, natural lighting, candid moment, authentic, magazine quality, professional",
+    "color_grading": "Warm natural tones",
+    "provider": "pollinations",
+    "aspect_ratio": "4:5",
+    "quality_check": "Natural composition, good lighting"
+  },
+  "minimalist": {
+    "prompt_additions": "minimalist style, clean composition, simple, elegant, white background, professional product photography",
+    "color_grading": "Clean neutral palette",
+    "provider": "pollinations",
+    "aspect_ratio": "1:1",
+    "quality_check": "Clean background, centered subject"
+  }
+}

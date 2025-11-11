@@ -1,0 +1,9 @@
+# Core dependency
+-e git+https://github.com/kimeisele/genesis_core.git#egg=genesis-core
+
+# Extension dependencies
+typer>=0.9.0
+pillow>=10.0.0
+requests>=2.31.0
+pyyaml>=6.0
+pydantic>=2.0.0
